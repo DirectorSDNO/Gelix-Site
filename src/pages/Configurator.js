@@ -53,13 +53,13 @@ const Configurator = () => {
       <div className="noise-layer" style={{ position: 'fixed', inset: 0, opacity: 0.025, pointerEvents: 'none', zIndex: 9999 }} />
       
       {/* HEADER */}
-      <header style={{ 
-        padding: '20px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
+      <header className="configurator-header" style={{
+        padding: '20px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '20px',
         borderBottom: `1px solid ${COLORS.border || 'rgba(255,255,255,0.1)'}`, background: 'rgba(9, 9, 11, 0.8)', backdropFilter: 'blur(20px)', position: 'sticky', top: 0, zIndex: 100
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontWeight: '700', fontSize: '16px' }}>
-          <img src={LogoImg} alt="Gelix Logo" style={{ height: '24px' }} />
-          <span>GELIX <span style={{ color: COLORS.textMuted || '#71717a', fontWeight: '300', fontSize: '12px' }}>// SERVER SPECIFICATION</span></span>
+        <div className="configurator-brand" style={{ display: 'flex', alignItems: 'center', gap: '12px', fontWeight: '700', fontSize: '16px' }}>
+          <img src={LogoImg} alt="Gelix Logo" style={{ height: '24px', flexShrink: 0 }} />
+          <span>GELIX <span className="configurator-subtitle" style={{ color: COLORS.textMuted || '#71717a', fontWeight: '300', fontSize: '12px' }}>{'// SERVER SPECIFICATION'}</span></span>
         </div>
         <motion.button 
           onClick={() => navigate('/')}
@@ -77,7 +77,7 @@ const Configurator = () => {
         
         {/* ТИТУЛЬНЫЙ БЛОК */}
         <motion.div initial="hidden" animate="visible" variants={staggerContainer} style={{ marginBottom: '50px' }}>
-          <motion.h1 variants={premiumReveal} style={{ fontSize: '42px', fontWeight: '200', letterSpacing: '-0.03em', margin: '0 0 16px', color: '#fff' }}>
+          <motion.h1 className="configurator-title" variants={premiumReveal} style={{ fontSize: '42px', fontWeight: '200', letterSpacing: '-0.03em', margin: '0 0 16px', color: '#fff' }}>
             Спецификация и параметры сервера
           </motion.h1>
           <motion.p variants={premiumReveal} style={{ color: COLORS.textMuted || '#a1a1aa', fontSize: '16px', fontWeight: 300, maxWidth: '800px', lineHeight: '1.6' }}>
@@ -87,10 +87,13 @@ const Configurator = () => {
 
         {/* ТАБЛИЦА СИСТЕМНЫХ ТРЕБОВАНИЙ */}
         <motion.div initial="hidden" animate="visible" variants={staggerContainer} style={{ marginBottom: '60px' }}>
-          <motion.h2 variants={premiumReveal} style={{ fontSize: '24px', fontWeight: '300', marginBottom: '24px', color: '#fff' }}>Матрица системных требований</motion.h2>
+          <motion.h2 variants={premiumReveal} style={{ fontSize: '24px', fontWeight: '300', marginBottom: '16px', color: '#fff' }}>Матрица системных требований</motion.h2>
+          <motion.div variants={premiumReveal} style={{ marginBottom: '24px', padding: '16px 18px', border: '1px solid rgba(76,201,240,0.2)', borderRadius: '10px', background: 'rgba(76,201,240,0.045)', color: COLORS.textLight, fontSize: '13px', lineHeight: 1.65 }}>
+            <strong style={{ color: COLORS.tx }}>Предварительный ориентир.</strong> Итоговая конфигурация зависит от профиля нагрузки и требует подтверждения на проектном стенде. Указанные масштабы не являются результатами сертификационного нагрузочного тестирования.
+          </motion.div>
           <PremiumBentoCard variants={premiumReveal} style={{ padding: '0', background: 'rgba(22, 22, 26, 0.6)' }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <div className="requirements-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+              <table style={{ width: '100%', minWidth: '720px', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}>
                     <Th>Параметр</Th>
@@ -101,9 +104,9 @@ const Configurator = () => {
                 </thead>
                 <tbody>
                   <tr>
-                    <Td strong>Ожидаемая нагрузка</Td>
-                    <Td><span style={{ color: COLORS.success || '#28f755', fontWeight: 600 }}>до 1 000 потоков</span></Td>
-                    <Td><span style={{ color: COLORS.tx || '#4cc9f0', fontWeight: 600 }}>до 5 000 потоков</span></Td>
+                    <Td strong>Ориентир масштаба*</Td>
+                    <Td><span style={{ color: COLORS.success || '#28f755', fontWeight: 600 }}>≈ 1 000 потоков</span></Td>
+                    <Td><span style={{ color: COLORS.tx || '#4cc9f0', fontWeight: 600 }}>≈ 5 000 потоков</span></Td>
                     <Td><span style={{ color: COLORS.rx || '#a855f7', fontWeight: 600 }}>10 000+ потоков</span></Td>
                   </tr>
                   <tr>
@@ -154,12 +157,12 @@ const Configurator = () => {
           <PremiumBentoCard variants={premiumReveal}>
             <h3 style={{ fontSize: '18px', color: '#fff', marginBottom: '16px', fontWeight: '600' }}>Память (RAM)</h3>
             <p style={{ fontSize: '13px', color: '#e4e4e7', lineHeight: '1.6', marginBottom: '12px', fontWeight: 300 }}>
-              Даже при 10k потоках сервисы ASP.NET Core и PostgreSQL редко выходят за пределы 10–15 ГБ. 32 ГБ обеспечивают идеальный запас для кэширования. Frontend (React) практически не расходует ресурсы сервера.
+              Потребление RAM зависит от числа потоков и устройств, частоты событий, глубины истории, количества realtime-клиентов и активных правил. Запас памяти рассчитывается по фактическому профилю инсталляции.
             </p>
             <ul style={{ fontSize: '12px', color: COLORS.textMuted || '#a1a1aa', paddingLeft: '16px', lineHeight: '1.7' }}>
-              <li>Память уходит на PostgreSQL и Docker</li>
-              <li>Кэширование тысяч объектов устройств</li>
-              <li>Поддержание истории соединений и WebSocket-клиентов</li>
+              <li>PostgreSQL, кэш и Docker-окружение</li>
+              <li>Инвентарь устройств и текущее состояние матриц</li>
+              <li>История соединений, аудит и WebSocket / SignalR-клиенты</li>
             </ul>
           </PremiumBentoCard>
 
